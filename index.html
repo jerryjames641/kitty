@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+
+<script type="module">
+  import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+  const supabaseUrl = "https://gbdzgtxtjvniqbpxrohp.supabase.co";  
+  const supabaseKey = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImdiZHpndHh0anZuaXFicHhyb2hwIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTU4NjE5OTEsImV4cCI6MjA3MTQzNzk5MX0._bm3l4myABplF2jiVmHOY3yOhdIyI0GLvje9iLCrL1Q";  
+
+  window.supabase = createClient(supabaseUrl, supabaseKey);
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SocialConnect</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            margin-top: 100px;
+        }
+
+        .main-app {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            overflow: hidden;
+            margin-top: 20px;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-btn, .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .nav-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        .nav-btn:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: 2px solid #667eea;
+        }
+
+        .btn:hover {
+            background: transparent;
+            color: #667eea;
+            transform: translateY(-2px);
+        }
+
+        .content {
+            padding: 30px;
+            min-height: 500px;
+        }
+
+        .post-form {
+            background: #f8f9ff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+
+        .post-form textarea {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e0e6ff;
+            border-radius: 10px;
+            resize: vertical;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .post-form textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .post {
+            background: white;
+            border: 1px solid #e0e6ff;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .post:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .post-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            align-items: center;
+        }
+
+        .post-author {
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .post-time {
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .friends-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .friend-card {
+            background: white;
+            border: 1px solid #e0e6ff;
+            border-radius: 10px;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .friend-card:hover {
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            transform: translateY(-2px);
+        }
+
+        .friend-info {
+            flex: 1;
+        }
+
+        .friend-info h3 {
+            margin: 0 0 5px 0;
+            color: #667eea;
+        }
+
+        .friend-info p {
+            margin: 0;
+            color: #666;
+            font-size: 0.9em;
+        }
+
+        .message-indicator {
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 24px;
+            height: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8em;
+            font-weight: bold;
+        }
+
+        .friend-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+            font-size: 1.5em;
+            margin: 0 auto 15px;
+        }
+
+        .messages-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 1px solid #e0e6ff;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            padding: 15px;
+            border-bottom: 1px solid #e0e6ff;
+        }
+
+        .message:last-child {
+            border-bottom: none;
+        }
+
+        .message.sent {
+            background: #f0f4ff;
+            text-align: right;
+        }
+
+        .message.received {
+            background: white;
+        }
+
+        .message-form {
+            display: flex;
+            gap: 10px;
+        }
+
+        .message-form input {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e0e6ff;
+            border-radius: 25px;
+            font-family: inherit;
+        }
+
+        .message-form input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e6ff;
+            border-radius: 8px;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .user-profile {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .user-profile .friend-avatar {
+            width: 100px;
+            height: 100px;
+            font-size: 2em;
+            margin-bottom: 15px;
+        }
+
+        .user-profile h2 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="container">
+        <div class="login-container">
+            <h1 style="color: #667eea; margin-bottom: 30px;">Welcome to SocialConnect</h1>
+            <div class="form-group">
+                <label>Username:</label>
+                <input type="text" id="username" placeholder="Enter username">
+            </div>
+            <div class="form-group">
+                <label>Password:</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <button class="btn" onclick="login()">Login</button>
+            
+            <div style="margin-top: 30px; padding: 20px; background: #f8f9ff; border-radius: 10px; text-align: left;">
+                <h3 style="color: #667eea; margin-bottom: 15px;">Demo Accounts:</h3>
+                <div style="font-family: monospace; font-size: 0.9em;">
+                    <strong>Username: john_doe | Password: password123</strong><br>
+                    <strong>Username: jane_smith | Password: mypass456</strong><br>
+                    <strong>Username: mike_wilson | Password: secure789</strong><br>
+                    <strong>Username: sarah_davis | Password: qwerty321</strong><br>
+                    <strong>Username: alex_brown | Password: letmein999</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="container hidden">
+        <div class="main-app">
+            <div class="header">
+                <h1>SocialConnect</h1>
+                <div class="nav-buttons">
+                    <button class="nav-btn active" onclick="showHome()">Home</button>
+                    <button class="nav-btn" onclick="showFriends()">Friends</button>
+                    <button class="nav-btn" onclick="showMessages()">Messages</button>
+                    <button class="nav-btn" onclick="showProfile()">Profile</button>
+                    <button class="nav-btn" onclick="logout()">Logout</button>
+                </div>
+            </div>
+
+            <div class="content">
+                <!-- Home Page -->
+                <div id="homePage">
+                    <div class="post-form">
+                        <textarea id="newPost" placeholder="What's on your mind?" rows="3"></textarea>
+                        <button class="btn" onclick="createPost()" style="margin-top: 10px;">Post</button>
+                    </div>
+                    <div id="postsContainer"></div>
+                </div>
+
+                <!-- Friends Page -->
+                <div id="friendsPage" class="hidden">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Your Friends</h2>
+                    <div class="friends-list" id="friendsList"></div>
+                </div>
+
+                <!-- Messages Page -->
+                <div id="messagesPage" class="hidden">
+                    <h2 style="margin-bottom: 20px; color: #667eea;">Messages</h2>
+                    <div class="friends-list" id="messagesFriendsList"></div>
+                </div>
+
+                <!-- Profile Page -->
+                <div id="profilePage" class="hidden">
+                    <div class="user-profile">
+                        <div class="friend-avatar" id="profileAvatar"></div>
+                        <h2 id="profileName"></h2>
+                        <p id="profileEmail"></p>
+                    </div>
+                    <div id="profilePosts"></div>
+                </div>
+
+                <!-- Friend Profile Page -->
+                <div id="friendProfilePage" class="hidden">
+                    <button class="btn back-btn" onclick="showFriends()">← Back to Friends</button>
+                    <div class="user-profile">
+                        <div class="friend-avatar" id="friendProfileAvatar"></div>
+                        <h2 id="friendProfileName"></h2>
+                        <button class="btn" onclick="startMessage()" style="margin-top: 10px;">Send Message</button>
+                    </div>
+                    <div id="friendProfilePosts"></div>
+                </div>
+
+                <!-- Chat Page -->
+                <div id="chatPage" class="hidden">
+                    <button class="btn back-btn" onclick="showMessages()">← Back to Messages</button>
+                    <h2 id="chatTitle" style="margin-bottom: 20px; color: #667eea;"></h2>
+                    <div class="messages-container" id="chatMessages"></div>
+                    <div class="message-form">
+                        <input type="text" id="messageInput" placeholder="Type a message...">
+                        <button class="btn" onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User data
+        const users = {
+            'john_doe': {
+                password: 'password123',
+                name: 'John Doe',
+                email: 'john@example.com',
+                avatar: 'JD',
+                friends: ['jane_smith', 'mike_wilson', 'sarah_davis']
+            },
+            'jane_smith': {
+                password: 'mypass456',
+                name: 'Jane Smith',
+                email: 'jane@example.com',
+                avatar: 'JS',
+                friends: ['john_doe', 'alex_brown', 'sarah_davis']
+            },
+            'mike_wilson': {
+                password: 'secure789',
+                name: 'Mike Wilson',
+                email: 'mike@example.com',
+                avatar: 'MW',
+                friends: ['john_doe', 'alex_brown']
+            },
+            'sarah_davis': {
+                password: 'qwerty321',
+                name: 'Sarah Davis',
+                email: 'sarah@example.com',
+                avatar: 'SD',
+                friends: ['john_doe', 'jane_smith', 'alex_brown']
+            },
+            'alex_brown': {
+                password: 'letmein999',
+                name: 'Alex Brown',
+                email: 'alex@example.com',
+                avatar: 'AB',
+                friends: ['jane_smith', 'mike_wilson', 'sarah_davis']
+            }
+        };
+
+        // App state
+        let currentUser = null;
+        let currentFriend = null;
+        let posts = [
+            { id: 1, author: 'john_doe', content: 'Just joined SocialConnect! Excited to connect with friends.', time: '2 hours ago' },
+            { id: 2, author: 'jane_smith', content: 'Beautiful sunset today! 🌅', time: '4 hours ago' },
+            { id: 3, author: 'mike_wilson', content: 'Working on a new project. Programming is so much fun!', time: '6 hours ago' },
+            { id: 4, author: 'sarah_davis', content: 'Coffee shop vibes ☕ Perfect for reading.', time: '8 hours ago' },
+            { id: 5, author: 'alex_brown', content: 'Weekend hiking adventure was amazing! Nature is the best therapy.', time: '1 day ago' }
+        ];
+        let messages = {};
+        let unreadCounts = {};
+
+        // Initialize localStorage and sync
+        function initializeStorage() {
+            // Load existing messages from localStorage
+            const storedMessages = localStorage.getItem('socialConnectMessages');
+            if (storedMessages) {
+                messages = JSON.parse(storedMessages);
+            }
+            
+            // Load unread counts
+            const storedUnread = localStorage.getItem('socialConnectUnread');
+            if (storedUnread) {
+                unreadCounts = JSON.parse(storedUnread);
+            }
+            
+            // Listen for localStorage changes from other tabs
+            window.addEventListener('storage', function(e) {
+                if (e.key === 'socialConnectMessages') {
+                    messages = JSON.parse(e.newValue || '{}');
+                    // Refresh current view if in chat
+                    if (currentFriend && document.getElementById('chatPage').classList.contains('hidden') === false) {
+                        loadChat(currentFriend);
+                    }
+                    // Update friends list to show new message indicators
+                    if (document.getElementById('friendsPage').classList.contains('hidden') === false) {
+                        loadFriends();
+                    }
+                    if (document.getElementById('messagesPage').classList.contains('hidden') === false) {
+                        loadMessagesFriends();
+                    }
+                }
+                if (e.key === 'socialConnectUnread') {
+                    unreadCounts = JSON.parse(e.newValue || '{}');
+                    updateUnreadIndicators();
+                }
+            });
+        }
+
+        // Save messages to localStorage
+        function saveMessages() {
+            localStorage.setItem('socialConnectMessages', JSON.stringify(messages));
+        }
+
+        // Save unread counts to localStorage
+        function saveUnreadCounts() {
+            localStorage.setItem('socialConnectUnread', JSON.stringify(unreadCounts));
+        }
+
+        // Update unread message counts
+        function updateUnreadCount(chatKey, increment = true) {
+            if (!unreadCounts[chatKey]) {
+                unreadCounts[chatKey] = {};
+            }
+            if (!unreadCounts[chatKey][currentUser]) {
+                unreadCounts[chatKey][currentUser] = 0;
+            }
+            
+            if (increment) {
+                // Don't increment for messages sent by current user
+                return;
+            } else {
+                // Reset count when opening chat
+                unreadCounts[chatKey][currentUser] = 0;
+            }
+            
+            saveUnreadCounts();
+        }
+
+        // Get unread count for a friend
+        function getUnreadCount(friendUsername) {
+            const chatKey = [currentUser, friendUsername].sort().join('-');
+            if (!unreadCounts[chatKey] || !unreadCounts[chatKey][currentUser]) {
+                return 0;
+            }
+            return unreadCounts[chatKey][currentUser];
+        }
+
+        // Update unread indicators in UI
+        function updateUnreadIndicators() {
+            // This will be called when storage changes
+            if (document.getElementById('friendsPage').classList.contains('hidden') === false) {
+                loadFriends();
+            }
+            if (document.getElementById('messagesPage').classList.contains('hidden') === false) {
+                loadMessagesFriends();
+            }
+        }
+
+        // Login function
+        function login() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (users[username] && users[username].password === password) {
+                currentUser = username;
+                initializeStorage(); // Initialize localStorage sync
+                document.getElementById('loginScreen').classList.add('hidden');
+                document.getElementById('mainApp').classList.remove('hidden');
+                showHome();
+                loadUserProfile();
+            } else {
+                alert('Invalid username or password!');
+            }
+        }
+
+        // Logout function
+        function logout() {
+            currentUser = null;
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        }
+
+        // Navigation functions
+        function showHome() {
+            hideAllPages();
+            document.getElementById('homePage').classList.remove('hidden');
+            setActiveNav(0);
+            loadPosts();
+        }
+
+        function showFriends() {
+            hideAllPages();
+            document.getElementById('friendsPage').classList.remove('hidden');
+            setActiveNav(1);
+            loadFriends();
+        }
+
+        function showMessages() {
+            hideAllPages();
+            document.getElementById('messagesPage').classList.remove('hidden');
+            setActiveNav(2);
+            loadMessagesFriends();
+        }
+
+        function showProfile() {
+            hideAllPages();
+            document.getElementById('profilePage').classList.remove('hidden');
+            setActiveNav(3);
+            loadUserPosts();
+        }
+
+        function showFriendProfile(friendUsername) {
+            hideAllPages();
+            document.getElementById('friendProfilePage').classList.remove('hidden');
+            currentFriend = friendUsername;
+            loadFriendProfile(friendUsername);
+        }
+
+        function showChat(friendUsername) {
+            hideAllPages();
+            document.getElementById('chatPage').classList.remove('hidden');
+            currentFriend = friendUsername;
+            document.getElementById('chatTitle').textContent = `Chat with ${users[friendUsername].name}`;
+            loadChat(friendUsername);
+        }
+
+        function hideAllPages() {
+            const pages = ['homePage', 'friendsPage', 'messagesPage', 'profilePage', 'friendProfilePage', 'chatPage'];
+            pages.forEach(page => {
+                document.getElementById(page).classList.add('hidden');
+            });
+        }
+
+        function setActiveNav(index) {
+            const navBtns = document.querySelectorAll('.nav-btn');
+            navBtns.forEach(btn => btn.classList.remove('active'));
+            if (navBtns[index]) navBtns[index].classList.add('active');
+        }
+
+        // Load user profile
+        function loadUserProfile() {
+            const user = users[currentUser];
+            document.getElementById('profileAvatar').textContent = user.avatar;
+            document.getElementById('profileName').textContent = user.name;
+            document.getElementById('profileEmail').textContent = user.email;
+        }
+
+        // Create post
+        function createPost() {
+            const content = document.getElementById('newPost').value.trim();
+            if (content) {
+                const newPost = {
+                    id: posts.length + 1,
+                    author: currentUser,
+                    content: content,
+                    time: 'Just now'
+                };
+                posts.unshift(newPost);
+                document.getElementById('newPost').value = '';
+                loadPosts();
+            }
+        }
+
+        // Load posts for home page
+        function loadPosts() {
+            const container = document.getElementById('postsContainer');
+            const userFriends = users[currentUser].friends;
+            const relevantPosts = posts.filter(post => 
+                post.author === currentUser || userFriends.includes(post.author)
+            );
+
+            container.innerHTML = relevantPosts.map(post => `
+                <div class="post">
+                    <div class="post-header">
+                        <span class="post-author">${users[post.author].name}</span>
+                        <span class="post-time">${post.time}</span>
+                    </div>
+                    <p>${post.content}</p>
+                </div>
+            `).join('');
+        }
+
+        // Load user's own posts
+        function loadUserPosts() {
+            const container = document.getElementById('profilePosts');
+            const userPosts = posts.filter(post => post.author === currentUser);
+
+            container.innerHTML = userPosts.map(post => `
+                <div class="post">
+                    <div class="post-header">
+                        <span class="post-author">${users[post.author].name}</span>
+                        <span class="post-time">${post.time}</span>
+                    </div>
+                    <p>${post.content}</p>
+                </div>
+            `).join('');
+        }
+
+        // Load friends
+        function loadFriends() {
+            const container = document.getElementById('friendsList');
+            const userFriends = users[currentUser].friends;
+
+            container.innerHTML = userFriends.map(friendUsername => {
+                const friend = users[friendUsername];
+                const unreadCount = getUnreadCount(friendUsername);
+                return `
+                    <div class="friend-card" onclick="showFriendProfile('${friendUsername}')">
+                        <div class="friend-avatar">${friend.avatar}</div>
+                        <div class="friend-info">
+                            <h3>${friend.name}</h3>
+                            <p>${friend.email}</p>
+                        </div>
+                        ${unreadCount > 0 ? `<div class="message-indicator">${unreadCount}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Load friend profile
+        function loadFriendProfile(friendUsername) {
+            const friend = users[friendUsername];
+            document.getElementById('friendProfileAvatar').textContent = friend.avatar;
+            document.getElementById('friendProfileName').textContent = friend.name;
+
+            const container = document.getElementById('friendProfilePosts');
+            const friendPosts = posts.filter(post => post.author === friendUsername);
+
+            container.innerHTML = friendPosts.map(post => `
+                <div class="post">
+                    <div class="post-header">
+                        <span class="post-author">${friend.name}</span>
+                        <span class="post-time">${post.time}</span>
+                    </div>
+                    <p>${post.content}</p>
+                </div>
+            `).join('');
+        }
+
+        // Load friends for messages page
+        function loadMessagesFriends() {
+            const container = document.getElementById('messagesFriendsList');
+            const userFriends = users[currentUser].friends;
+
+            container.innerHTML = userFriends.map(friendUsername => {
+                const friend = users[friendUsername];
+                const unreadCount = getUnreadCount(friendUsername);
+                return `
+                    <div class="friend-card" onclick="showChat('${friendUsername}')">
+                        <div class="friend-avatar">${friend.avatar}</div>
+                        <div class="friend-info">
+                            <h3>${friend.name}</h3>
+                            <p>Click to message</p>
+                        </div>
+                        ${unreadCount > 0 ? `<div class="message-indicator">${unreadCount}</div>` : ''}
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // Start message from friend profile
+        function startMessage() {
+            showChat(currentFriend);
+        }
+
+        // Load chat messages
+        function loadChat(friendUsername) {
+            const chatKey = [currentUser, friendUsername].sort().join('-');
+            if (!messages[chatKey]) {
+                messages[chatKey] = [];
+            }
+
+            // Mark messages as read when opening chat
+            updateUnreadCount(chatKey, false);
+
+            const container = document.getElementById('chatMessages');
+            container.innerHTML = messages[chatKey].map(msg => `
+                <div class="message ${msg.sender === currentUser ? 'sent' : 'received'}">
+                    <strong>${users[msg.sender].name}:</strong> ${msg.content}
+                    <div style="font-size: 0.8em; color: #999; margin-top: 5px;">${msg.time}</div>
+                </div>
+            `).join('');
+            
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // Send message
+        function sendMessage() {
+            const input = document.getElementById('messageInput');
+            const content = input.value.trim();
+            
+            if (content && currentFriend) {
+                const chatKey = [currentUser, currentFriend].sort().join('-');
+                if (!messages[chatKey]) {
+                    messages[chatKey] = [];
+                }
+                
+                const newMessage = {
+                    sender: currentUser,
+                    content: content,
+                    time: new Date().toLocaleTimeString()
+                };
+                
+                messages[chatKey].push(newMessage);
+                
+                // Update unread count for the recipient
+                if (!unreadCounts[chatKey]) {
+                    unreadCounts[chatKey] = {};
+                }
+                if (!unreadCounts[chatKey][currentFriend]) {
+                    unreadCounts[chatKey][currentFriend] = 0;
+                }
+                unreadCounts[chatKey][currentFriend]++;
+                
+                // Save to localStorage for real-time sync
+                saveMessages();
+                saveUnreadCounts();
+                
+                input.value = '';
+                loadChat(currentFriend);
+            }
+        }
+
+        // Handle Enter key in message input
+        document.addEventListener('DOMContentLoaded', function() {
+            document.getElementById('messageInput').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+
+            // Handle Enter key in login fields
+            document.getElementById('username').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    document.getElementById('password').focus();
+                }
+            });
+
+            document.getElementById('password').addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    login();
+                }
+            });
+        });
+    </script>
+</body>
+</html>
